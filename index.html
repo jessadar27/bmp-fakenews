@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>จับโป๊ะข่าวปลอม · ม.3 | โรงเรียนเบญจมเทพอุทิศจังหวัดเพชรบุรี (BMP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- ปุ่มลอยด้านบน (ใช้ร่วมทุกหน้า) -->
+  <div class="top-controls">
+    <button id="btn-mute" class="icon-fab" type="button" title="เปิด/ปิดเสียงเอฟเฟกต์" aria-label="เปิด/ปิดเสียง">🔊</button>
+    <div class="top-right-controls">
+      <button id="btn-teacher" class="icon-fab pill-fab" type="button" title="ตั้งค่าครู (Google Sheets)">
+        <span>⚙️</span><span class="fab-label">ตั้งค่าครู</span>
+      </button>
+      <button id="btn-exit" class="icon-fab hidden" type="button" title="กลับหน้าแรก" aria-label="กลับหน้าแรก">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================== 1. หน้าเริ่มต้น (Landing) ===================== -->
+  <section id="screen-start" class="screen screen-start">
+    <div class="start-card">
+      <div class="school-pill">
+        <span class="school-dot"></span>
+        <span>โรงเรียนเบญจมเทพอุทิศจังหวัดเพชรบุรี · BMP</span>
+      </div>
+      <h1 class="start-title">📱 จับโป๊ะข่าวปลอม · ม.3</h1>
+      <p class="start-subtitle">วิทยาการคำนวณ · การใช้เทคโนโลยีสารสนเทศอย่างปลอดภัย (Fake News และผลกระทบ)</p>
+
+      <div class="rule-strip">
+        <div class="rule-chip"><span class="chip-icon">🛡️</span><div><strong>ความน่าเชื่อถือ 100</strong><small>แชร์มั่วจะลดลง</small></div></div>
+        <div class="rule-chip"><span class="chip-icon">🔎</span><div><strong>ตรวจเช็กวันละ 2 ครั้ง</strong><small>ถามแหล่งที่น่าเชื่อถือ</small></div></div>
+        <div class="rule-chip"><span class="chip-icon">⚡</span><div><strong>คลื่นผลกระทบ 4 มิติ</strong><small>เห็นภาพก่อนตัดสิน</small></div></div>
+      </div>
+
+      <div class="mode-section">
+        <div class="mode-heading">เลือกแผนการเล่น (ปรับเวลาให้พอดีกับคาบเรียน)</div>
+        <div class="mode-grid">
+          <button type="button" class="mode-card mode-featured" data-mode="all">
+            <div class="mode-top">
+              <span class="mode-badge badge-gold">แนะนำ · จบครบ</span>
+              <span class="mode-time">~15 นาที</span>
+            </div>
+            <div class="mode-title">เล่นครบทั้ง 3 แผน</div>
+            <div class="mode-desc">Clickbait · AI & Cyberbullying · สุขภาพลวง & พ.ร.บ.คอมพิวเตอร์ฯ</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="plan1">
+            <div class="mode-top">
+              <span class="mode-badge badge-blue">แผนที่ 1</span>
+              <span class="mode-time">~5 นาที</span>
+            </div>
+            <div class="mode-title">ข่าวด่วน & Clickbait</div>
+            <div class="mode-desc">แยกข่าวจริง/ปลอม · ว 4.2 ม.3/3</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="plan2">
+            <div class="mode-top">
+              <span class="mode-badge badge-teal">แผนที่ 2</span>
+              <span class="mode-time">~6 นาที</span>
+            </div>
+            <div class="mode-title">ภาพเก่า · AI & บูลลี่</div>
+            <div class="mode-desc">สื่อดัดแปลง & ข่าวลือ · ม.3/3–3/4</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="plan3">
+            <div class="mode-top">
+              <span class="mode-badge badge-coral">แผนที่ 3</span>
+              <span class="mode-time">~6 นาที</span>
+            </div>
+            <div class="mode-title">สุขภาพลวง & กฎหมาย</div>
+            <div class="mode-desc">ลิงก์ปลอม & พ.ร.บ.คอมฯ · ม.3/3–3/4</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="resume-bar" class="resume-bar hidden">
+        <span>พบความคืบหน้าที่เล่นค้างไว้</span>
+        <button id="btn-resume" type="button" class="btn-secondary">เล่นต่อ ›</button>
+      </div>
+
+      <div class="start-footer-note">
+        <span>👨‍🏫 นำโดย <strong>ครูเจษ · คอมพิวเตอร์ BMP</strong></span>
+        <span id="sheet-status-pill" class="status-pill status-off">Google Sheets: ยังไม่เชื่อมต่อ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. หน้าเล่นเกมหลัก (3-Col Stage / Responsive) ===================== -->
+  <main id="screen-game" class="screen screen-game hidden">
+    <!-- แถบ HUD กะทัดรัดสำหรับมือถือ/แท็บเล็ต -->
+    <div class="mobile-hud">
+      <div class="mobile-hud-left">
+        <span id="m-plan-pill" class="m-pill">แผน 1</span>
+        <span id="m-trust" class="m-stat">🛡️ 100</span>
+        <span id="m-score" class="m-stat">🏅 0</span>
+        <span id="m-checks" class="m-stat">🔎 2</span>
+      </div>
+      <div class="mobile-hud-right">
+        <button id="btn-m-mentor" type="button" class="m-mini-btn" title="ดูคำแนะนำครูเจษ">
+          <img id="m-mentor-thumb" src="images/kru_jes_neutral.jpg" alt="ครูเจษ" />
+        </button>
+        <button id="btn-m-bag" type="button" class="m-mini-btn" title="เปิดกระเป๋าเครื่องมือ">🎒</button>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <!-- คอลัมน์ซ้าย: สถานะเกม & คำแนะนำ -->
+      <aside class="hud-col">
+        <div class="hud-card">
+          <div id="plan-pills" class="plan-pills"></div>
+
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-label-wrap">
+                <span class="stat-icon">🛡️</span>
+                <span class="stat-label">ความน่าเชื่อถือ</span>
+              </div>
+              <strong id="hud-trust" class="stat-val val-trust">100/100</strong>
+            </div>
+            <div class="trust-bar-track">
+              <div id="hud-trust-bar" class="trust-bar-fill" style="width: 100%"></div>
+            </div>
+
+            <div class="stat-row stat-spaced">
+              <div class="stat-label-wrap">
+                <span class="stat-icon">🏅</span>
+                <span class="stat-label">คะแนนนักสืบข่าว</span>
+              </div>
+              <strong id="hud-score" class="stat-val val-score">0</strong>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-label-wrap">
+                <span class="stat-icon">🔎</span>
+                <span class="stat-label">ตรวจเช็กได้วันนี้</span>
+              </div>
+              <strong id="hud-checks" class="stat-val val-checks">2 ครั้ง</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card tip-card">
+          <div class="tip-header">📰 <span id="hud-plan-heading">แผนที่ 1</span></div>
+          <p id="hud-tip-text" class="tip-text"></p>
+          <div class="score-mini-legend">
+            <div><span class="pos">+5</span> ตอบฟีดถูก · <span class="pos">+10</span> ตัดสินแชตถูก</div>
+            <div><span class="pos">+5</span> เช็กถูกจุด · <span class="pos">+4</span> แชร์โพสต์เตือนภัย</div>
+            <div><span class="neg">-10</span> แชร์ข่าวปลอม · <span class="neg">-2</span> กดไลก์ข่าวปลอม</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- คอลัมน์กลาง: จอมือถือจำลอง -->
+      <section class="phone-col">
+        <div class="phone-frame">
+          <div class="phone-notch" aria-hidden="true">
+            <span class="notch-speaker"></span>
+          </div>
+          <div class="phone-statusbar">
+            <span id="phone-clock" class="phone-clock">07:05</span>
+            <div class="phone-icons">
+              <span>5G</span>
+              <span>🔋 92%</span>
+            </div>
+          </div>
+
+          <!-- Toast Notification ภายในจอมือถือ -->
+          <div id="phone-banner" class="phone-banner hidden" role="status">
+            <div id="phone-banner-icon" class="banner-icon">💬</div>
+            <div class="banner-body">
+              <strong id="phone-banner-title">ข้อความใหม่</strong>
+              <span id="phone-banner-sub">แตะเพื่ออ่านรายละเอียด</span>
+            </div>
+          </div>
+
+          <!-- พื้นที่เนื้อหาในหน้าจอมือถือ -->
+          <div id="phone-screen" class="phone-screen"></div>
+
+          <!-- กล่อง Floating Score -->
+          <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- คอลัมน์ขวา: LIVE ครูเจษ & กระเป๋า -->
+      <aside class="mentor-col">
+        <div class="live-card">
+          <div class="live-header">
+            <span class="live-dot"></span>
+            <span class="live-badge">LIVE</span>
+            <span class="live-name">ครูเจษ · คอมพิวเตอร์ BMP</span>
+          </div>
+          <div class="avatar-wrap" id="avatar-wrap">
+            <img id="mentor-avatar" src="images/kru_jes_neutral.jpg" alt="ครูเจษ" class="mentor-img" />
+            <div class="wave-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div id="mentor-speech" class="mentor-bubble">
+            สวัสดีครับ ม.3 BMP! พร้อมจับโป๊ะข่าวปลอมกันหรือยัง?
+          </div>
+          <div class="mentor-voice-bar">
+            <button id="btn-speak-again" type="button" class="voice-mini-btn">🔊 ฟังเสียงครูเจษ</button>
+            <button id="btn-speak-stop" type="button" class="voice-mini-btn voice-stop hidden">⏹ หยุด</button>
+          </div>
+        </div>
+
+        <button id="btn-bag" type="button" class="bag-trigger">
+          <span class="bag-icon">🎒</span>
+          <div class="bag-text">
+            <strong>กระเป๋านักสืบสื่อ</strong>
+            <small>คู่มือจับโป๊ะ · แหล่งเช็ก · การ์ด 5 เช็ก</small>
+          </div>
+          <span class="bag-arrow">›</span>
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== 3. หน้าสรุปผลจบเกม & ส่งครู ===================== -->
+  <section id="screen-end" class="screen screen-end hidden">
+    <div class="end-card">
+      <div class="school-pill end-pill">
+        <span class="school-dot"></span>
+        <span>โรงเรียนเบญจมเทพอุทิศจังหวัดเพชรบุรี · สรุปผลการเรียนรู้</span>
+      </div>
+
+      <div class="end-hero">
+        <div id="end-badge" class="end-badge">🏆</div>
+        <div id="end-stars" class="end-stars">★★★</div>
+        <h2 id="end-rank" class="end-rank">สุดยอดนักสืบสื่อ BMP</h2>
+        <p id="end-desc" class="end-desc"></p>
+      </div>
+
+      <div class="end-stats-grid">
+        <div class="end-stat">
+          <span class="end-stat-val val-score" id="end-score">0</span>
+          <span class="end-stat-label">คะแนนรวม</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-val val-trust" id="end-trust">100/100</span>
+          <span class="end-stat-label">ความน่าเชื่อถือ</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-val val-amber" id="end-accuracy">100%</span>
+          <span class="end-stat-label">ความแม่นยำ</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-val" id="end-checks-stat">0</span>
+          <span class="end-stat-label">ตรวจเช็กถูกจุด</span>
+        </div>
+      </div>
+
+      <div id="end-topic-grid" class="end-topic-grid"></div>
+
+      <!-- ฟอร์มส่งคะแนนเข้า Google Sheets + บันทึกรูป PNG -->
+      <div class="submit-box">
+        <div class="submit-title">📤 ส่งผลการเรียนรู้ให้ครูเจษ</div>
+        <div class="submit-grid">
+          <label class="field">
+            <span>ชื่อ-นามสกุล</span>
+            <input id="inp-student-name" type="text" placeholder="เช่น เด็กชาย/หญิง..." />
+          </label>
+          <label class="field">
+            <span>ชั้น</span>
+            <select id="inp-classroom">
+              <option value="ม.3/1">ม.3/1</option>
+              <option value="ม.3/2">ม.3/2</option>
+              <option value="ม.3/3">ม.3/3</option>
+              <option value="ม.3/4">ม.3/4</option>
+              <option value="ม.3/5">ม.3/5</option>
+              <option value="ม.3/6">ม.3/6</option>
+              <option value="ม.3/7">ม.3/7</option>
+              <option value="ม.3/8">ม.3/8</option>
+              <option value="ม.3/9">ม.3/9</option>
+              <option value="ม.3/10">ม.3/10</option>
+              <option value="ม.3/11">ม.3/11</option>
+              <option value="ม.3/12">ม.3/12</option>
+              <option value="ม.3 อื่นๆ">ม.3 อื่นๆ</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>เลขที่</span>
+            <input id="inp-student-no" type="number" min="1" max="60" placeholder="เช่น 12" />
+          </label>
+        </div>
+        <div class="submit-actions">
+          <button id="btn-submit-sheet" type="button" class="btn-primary">📤 ส่งคะแนนเข้า Google Sheets</button>
+          <button id="btn-download-card" type="button" class="btn-secondary">🖼️ บันทึกรูปบัตรคะแนน (PNG)</button>
+        </div>
+        <div id="submit-status" class="submit-status hidden"></div>
+      </div>
+
+      <!-- คำถามชวนคิดหลังเล่นจบ -->
+      <div class="debrief-box">
+        <div class="debrief-title">💬 คำถามชวนคิดท้ายคาบ (สำหรับอภิปรายในห้อง)</div>
+        <ul id="debrief-list" class="debrief-list"></ul>
+      </div>
+
+      <div class="end-footer-actions">
+        <button id="btn-play-again" type="button" class="btn-primary">เล่นโหมดนี้อีกครั้ง</button>
+        <button id="btn-back-home" type="button" class="btn-outline">เลือกแผนอื่น / กลับหน้าแรก</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Splash เปลี่ยนแผน ===================== -->
+  <div id="splash-overlay" class="splash-overlay hidden" aria-hidden="true">
+    <div class="splash-box">
+      <div id="splash-step" class="splash-step">แผนที่ 1 จาก 3</div>
+      <div id="splash-title" class="splash-title">ข่าวด่วน Clickbait</div>
+      <div id="splash-sub" class="splash-sub">ว 4.2 ม.3/3</div>
+    </div>
+  </div>
+
+  <!-- ===================== Modal: กระเป๋านักสืบสื่อ ===================== -->
+  <div id="modal-bag" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="กระเป๋านักสืบสื่อ">
+    <div class="modal-panel bag-panel">
+      <div class="modal-header">
+        <strong>🎒 กระเป๋านักสืบสื่อ BMP</strong>
+        <button type="button" class="modal-close" data-close="modal-bag">✕</button>
+      </div>
+      <div class="bag-tabs">
+        <button type="button" class="bag-tab active" data-bag-tab="notebook">📒 คู่มือจับโป๊ะ</button>
+        <button type="button" class="bag-tab" data-bag-tab="sources">🔍 แหล่งตรวจสอบ</button>
+        <button type="button" class="bag-tab" data-bag-tab="card">🃏 การ์ด 5 เช็ก</button>
+      </div>
+      <div id="bag-content" class="bag-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================== Modal: เลือกแหล่งตรวจสอบข่าว ===================== -->
+  <div id="modal-verify" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ตรวจสอบแหล่งข่าว">
+    <div class="modal-panel verify-panel">
+      <div class="modal-header">
+        <div>
+          <strong>🔎 ตรวจเช็กแหล่งข่าวที่น่าเชื่อถือ</strong>
+          <div class="modal-sub" id="verify-remaining-label">เหลือโควตาวันนี้ 2 ครั้ง</div>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-verify">✕</button>
+      </div>
+      <div id="verify-list" class="verify-list"></div>
+    </div>
+  </div>
+
+  <!-- ===================== Modal: ตั้งค่าครู (Google Sheets) ===================== -->
+  <div id="modal-teacher" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="ตั้งค่าครู">
+    <div class="modal-panel teacher-panel">
+      <div class="modal-header">
+        <strong>⚙️ ตั้งค่าครู (เชื่อมต่อ Google Sheets)</strong>
+        <button type="button" class="modal-close" data-close="modal-teacher">✕</button>
+      </div>
+      <div class="teacher-body">
+        <div class="voice-settings-box">
+          <div class="voice-settings-head">
+            <strong>🎙️ เสียงพากย์ครูเจษ (ไฟล์ .mp3 ใน <code>audio/</code>)</strong>
+            <label class="toggle-inline">
+              <input id="chk-voice-enabled" type="checkbox" checked />
+              <span>เปิดเสียงพูด</span>
+            </label>
+          </div>
+          <div class="voice-hint">
+            วางไฟล์เสียงอัดจริงหรือ AI Voice (.mp3) ในโฟลเดอร์ <code>audio/</code> ตามรายชื่อในไฟล์ <code>AUDIO_SCRIPT.md</code> (เช่น <code>p1_intro.mp3</code>, <code>p1_f1_ok.mp3</code>) เสียงจะเล่นตรงทุกเครื่องโดยอัตโนมัติครับ
+          </div>
+          <label class="toggle-inline" style="margin-top:2px;">
+            <input id="chk-tts-fallback" type="checkbox" />
+            <span>ใช้เสียงสังเคราะห์ (TTS) สำรองหากยังไม่มีไฟล์ .mp3</span>
+          </label>
+          <div class="voice-settings-grid">
+            <label class="field">
+              <span>เสียงสำรอง TTS (ใช้เมื่อเปิดตัวเลือกด้านบน)</span>
+              <select id="sel-voice"></select>
+            </label>
+            <label class="field">
+              <span>ความเร็ว TTS: <b id="voice-rate-label">1.02x</b></span>
+              <input id="rng-voice-rate" type="range" min="0.8" max="1.3" step="0.02" value="1.02" />
+            </label>
+          </div>
+          <div class="teacher-actions" style="margin-top:6px;">
+            <button id="btn-test-voice" type="button" class="btn-secondary">🔊 ทดสอบไฟล์ audio/sys_test.mp3</button>
+          </div>
+          <div id="voice-hint" class="voice-hint"></div>
+        </div>
+
+        <hr class="teacher-divider" />
+
+        <p class="teacher-desc">
+          วาง <strong>Web App URL</strong> ที่ได้จากการ Deploy Google Apps Script (ดูขั้นตอนเต็มในไฟล์ <code>GOOGLE_SHEET_SETUP.md</code>) เพื่อให้นักเรียนส่งคะแนนเข้าชีตได้ทันที
+        </p>
+        <label class="field">
+          <span>Google Apps Script Web App URL (ลงท้ายด้วย /exec)</span>
+          <input id="inp-sheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <div id="teacher-url-feedback" class="submit-status hidden"></div>
+        <div class="teacher-actions">
+          <button id="btn-save-sheet-url" type="button" class="btn-primary">บันทึก URL</button>
+          <button id="btn-clear-sheet-url" type="button" class="btn-outline-dark">ล้างค่า</button>
+        </div>
+        <div class="teacher-tip">
+          💡 <strong>ทิปสำหรับคุณครู:</strong> หากต้องการให้ URL ติดถาวรสำหรับนักเรียนทุกเครื่องบน Vercel ให้วาง URL เดียวกันในไฟล์ <code>js/config.js</code> บรรทัด <code>googleSheetsUrl</code> ก่อน Deploy ครับ
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Modal: คำแนะนำครูเจษ (Mobile) ===================== -->
+  <div id="modal-mentor" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="คำแนะนำครูเจษ">
+    <div class="modal-panel mentor-modal-panel">
+      <div class="modal-header">
+        <strong>👨‍🏫 ครูเจษ · คอมพิวเตอร์ BMP</strong>
+        <button type="button" class="modal-close" data-close="modal-mentor">✕</button>
+      </div>
+      <div class="mentor-modal-body">
+        <img id="m-modal-avatar" src="images/kru_jes_neutral.jpg" alt="ครูเจษ" class="mentor-modal-img" />
+        <p id="m-modal-speech" class="mentor-modal-text"></p>
+        <div class="mentor-voice-bar" style="justify-content:center; margin-top:10px;">
+          <button id="btn-m-speak-again" type="button" class="voice-mini-btn dark">🔊 ฟังเสียงครูเจษ</button>
+          <button id="btn-m-speak-stop" type="button" class="voice-mini-btn dark voice-stop hidden">⏹ หยุด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/sheets.js"></script>
+  <script defer src="js/result-card.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
